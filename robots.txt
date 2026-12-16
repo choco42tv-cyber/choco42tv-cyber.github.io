@@ -1,0 +1,22 @@
+# 몽키스팀 카케어 공개 웹페이지 — 검색·AI 크롤러 허용
+# 사이트 주소: https://choco42tv-cyber.github.io/
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://choco42tv-cyber.github.io/sitemap.xml
