@@ -804,6 +804,11 @@
     .gallery figure:nth-child(7) figcaption::before { content: "07"; }
     .gallery figure:nth-child(8) figcaption::before { content: "08"; }
     .gallery figure:nth-child(9) figcaption::before { content: "09"; }
+    .gallery figure:nth-child(10) figcaption::before { content: "10"; }
+    .gallery figure:nth-child(11) figcaption::before { content: "11"; }
+    .gallery figure:nth-child(12) figcaption::before { content: "12"; }
+    .gallery figure:has(.gallery__frame--banner) { grid-column: 1 / -1; }
+    .gallery figure .gallery__frame--banner img { aspect-ratio: 1344 / 756; }
 
     /* ── 자주 묻는 질문 ─────────────────────────────────────────── */
     .faq-list {
@@ -1669,18 +1674,11 @@
         </div>
         <div class="gallery reveal">
           <figure>
-            <div class="gallery__frame">
-              <img src="images/work-auto-20270101_104730-1.jpg" alt="출장 스팀세차 작업 후 모습"
-                   width="1200" height="1500" loading="lazy" decoding="async">
+            <div class="gallery__frame gallery__frame--banner">
+              <img src="images/work-auto-20270101_104730-1.jpg" alt="2027년 새해 복 많이 받으세요"
+                   width="1344" height="756" loading="lazy" decoding="async">
             </div>
-            <figcaption>출장 스팀세차 작업 후</figcaption>
-          </figure>
-          <figure>
-            <div class="gallery__frame">
-              <img src="images/work-auto-20270101_102430-1.jpg" alt="출장 스팀세차 작업 후 모습"
-                   width="1200" height="1500" loading="lazy" decoding="async">
-            </div>
-            <figcaption>출장 스팀세차 작업 후</figcaption>
+            <figcaption>2027년 새해 복 많이 받으세요</figcaption>
           </figure>
           <figure>
             <div class="gallery__frame">
@@ -1751,6 +1749,13 @@
                    width="1200" height="1600" loading="lazy" decoding="async">
             </div>
             <figcaption>앞좌석 실내 케어 후</figcaption>
+          </figure>
+          <figure>
+            <div class="gallery__frame">
+              <img src="images/work-rear-seat.jpg" alt="뒷좌석 가죽 시트와 도어 트림 먼지 정리 완료 모습"
+                   width="1200" height="1600" loading="lazy" decoding="async">
+            </div>
+            <figcaption>뒷좌석 시트 케어 후</figcaption>
           </figure>
         </div>
       </div>
