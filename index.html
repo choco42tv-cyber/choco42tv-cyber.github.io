@@ -810,6 +810,179 @@
     .gallery figure:has(.gallery__frame--banner) { grid-column: 1 / -1; }
     .gallery figure .gallery__frame--banner img { aspect-ratio: 1344 / 756; }
 
+    /* ── 차량 관리 팁 ───────────────────────────────────────────── */
+    .tips { border-bottom: 1px solid var(--line-soft); }
+    .tip-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 272px) 1fr;
+      gap: 18px 48px;
+      align-items: center;
+      overflow: hidden;
+      padding: 28px;
+      background: linear-gradient(150deg, #191d24, #12151a);
+      border: 1px solid #2b313b;
+      border-radius: 3px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .tip-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.4s var(--ease);
+    }
+    .tip-card:hover {
+      border-color: rgba(245, 184, 28, 0.55);
+      transform: translateY(-2px);
+    }
+    .tip-card:hover::before { transform: scaleX(1); }
+    .tip-card__thumb {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: #0b0d10;
+      border: 1px solid #242a33;
+      border-radius: 3px;
+    }
+    .tip-card__thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .tip-card:hover .tip-card__thumb img { transform: scale(1.035); }
+    .tip-card__play {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(245, 184, 28, 0.7);
+      color: var(--gold-hi);
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.9), 0 0 0 7px rgba(245, 184, 28, 0.08);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+    .tip-card__play svg { width: 24px; height: 24px; margin-left: 3px; }
+    .tip-card:hover .tip-card__play {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0a0c10;
+    }
+    .tip-card__body { min-width: 0; }
+    .tip-card__kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .tip-card__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 11px;
+      border: 1px solid rgba(245, 184, 28, 0.45);
+      border-radius: 999px;
+      background: rgba(245, 184, 28, 0.08);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+    .tip-card__title {
+      margin: 0 0 20px;
+      font-family: var(--font-display);
+      font-size: clamp(21px, 2.3vw, 29px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.003em;
+      color: var(--ink-hi);
+    }
+    .tip-card__points {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+    .tip-card__points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+    .tip-card__points li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.86em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 184, 28, 0.14);
+      transform: translateY(-50%);
+    }
+    .tip-card__points strong { color: var(--ink-hi); font-weight: 700; }
+    .tip-card__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      padding: 13px 22px;
+      border: 1px solid rgba(245, 184, 28, 0.42);
+      border-radius: var(--radius);
+      background: rgba(245, 184, 28, 0.05);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .tip-card__arrow { font-size: 15px; line-height: 1; transition: transform 0.24s var(--ease); }
+    .tip-card:hover .tip-card__cta {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #0a0c10;
+    }
+    .tip-card:hover .tip-card__arrow { transform: translateX(4px); }
+    .tip-card__note {
+      display: block;
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-dim);
+    }
+    @media (max-width: 960px) {
+      .tip-card { grid-template-columns: minmax(0, 216px) 1fr; gap: 16px 32px; padding: 24px; }
+    }
+    @media (max-width: 760px) {
+      .tip-card { grid-template-columns: 1fr; gap: 22px; padding: 20px 18px 24px; }
+      .tip-card__thumb { width: min(230px, 68%); margin: 0 auto; }
+      .tip-card__title { font-size: clamp(20px, 5.6vw, 24px); }
+      .tip-card__points li { font-size: 14.5px; }
+      .tip-card__cta { display: flex; justify-content: center; }
+    }
+
     /* ── 자주 묻는 질문 ─────────────────────────────────────────── */
     .faq-list {
       margin: 0;
@@ -1761,11 +1934,46 @@
       </div>
     </section>
 
+    <!-- 차량 관리 팁 -->
+    <section class="section tips" id="tips" aria-labelledby="tips-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="label">Tip 03</p>
+          <h2 id="tips-title">차량 관리 팁</h2>
+          <p>놓치기 쉬운 차량 관리 정보를 짧은 영상으로 알려드립니다. 이번 편은 겨울철 타이어 공기압 경고등 이야기입니다.</p>
+        </div>
+
+        <div class="reveal">
+          <a class="tip-card" href="https://www.youtube.com/shorts/DMggLFN_ylo" target="_blank" rel="noopener"
+             aria-label="유튜브 영상 보기 — 겨울철 타이어 공기압 경고등, 주행 직후에 넣으면 안 되는 이유 (새 탭에서 열림)">
+            <div class="tip-card__thumb">
+              <img src="images/tip-tpms-20270101.jpg" alt="겨울철 타이어 공기압 경고등, 주행 직후에 넣지 마세요 — 영상 썸네일"
+                   width="1080" height="1920" loading="lazy" decoding="async">
+              <span class="tip-card__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12 8 5.2Z"/></svg>
+              </span>
+            </div>
+            <div class="tip-card__body">
+              <p class="tip-card__kicker"><span class="tip-card__badge">YouTube Shorts</span>겨울철 차량 관리</p>
+              <h3 class="tip-card__title">겨울철 타이어 공기압 경고등, 주행 직후에 넣으면 안 되는 이유</h3>
+              <ul class="tip-card__points">
+                <li>기온이 <strong>10도 내려가면</strong> 공기압은 약 <strong>1~2 PSI</strong> 떨어져 펑크 없이도 경고등이 뜹니다.</li>
+                <li>주행 직후엔 타이어가 데워져 평소보다 <strong>3~4 PSI</strong> 높게 측정되니, <strong>차를 식힌 뒤</strong> 재야 정확합니다.</li>
+                <li>넣고도 <strong>10~15분 주행</strong> 후 경고등이 계속 뜨면 <strong>실펑크</strong> 여부를 꼭 점검하세요.</li>
+              </ul>
+              <span class="tip-card__cta">유튜브에서 영상 보기 <span class="tip-card__arrow" aria-hidden="true">→</span></span>
+              <span class="tip-card__note">카드를 누르면 새 탭에서 유튜브 쇼츠로 열립니다.</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 자주 묻는 질문 -->
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="label">FAQ 03</p>
+          <p class="label">FAQ 04</p>
           <h2 id="faq-title">자주 묻는 질문</h2>
           <p>예약 전에 자주 문의하시는 내용을 정리했습니다.</p>
         </div>
@@ -1882,7 +2090,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact__grid">
         <div class="reveal">
-          <p class="label">Reservation 04</p>
+          <p class="label">Reservation 05</p>
           <h2 id="contact-title">전화 예약</h2>
           <p class="contact__lead">
             <strong>전화 예약만 진행합니다.</strong> 원하시는 지역(창원·마산)과 차종, 희망 날짜·시간을 전화로 알려주시면
